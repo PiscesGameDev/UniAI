@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc94c218d7ade0c42ac18c1c8a0733b6, type: 3}
+  m_Name: FlooMcpServer
+  m_EditorClassIdentifier: UniAI::UniAI.McpServerConfig
+  _id: bfa095462be34f07825ea44fc59a8adb
+  _serverName: Floo
+  _description: "Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Replace <your FLOO_KEY> in the Authorization header with your Floo API key before enabling, and do not commit the asset with a real key."
+  _icon: {fileID: 0}
+  _transportType: 1
+  _enabled: 0
+  _command: npx
+  _arguments:
+  _environmentVariables: []
+  _baseUrl: https://api.getfloo.com/mcp
+  _headers:
+  - Key: Authorization
+    Value: Bearer <your FLOO_KEY>

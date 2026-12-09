@@ -262,6 +262,19 @@ MCP Server 配置方式：
 
 Agent 启动时会自动连接启用的 MCP Server。MCP Tools 会合并到 Agent 可用工具中；MCP Resources 会通过 `McpResourceProvider` 注入 `ContextPipeline`。本地 `[UniAITool]` 与 MCP Tool 同名时，本地工具优先。
 
+### 示例：Floo（远程 Streamable HTTP）
+
+Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Floo 的 MCP Server 是远程服务，UniAI Agent 连接后即可用其工具创建和部署应用、查看日志、设置环境变量等（例如 `list_orgs`、`list_apps`、`create_app`、`plan_deploy`、`list_deploys`、`get_logs`、`set_env_var`）。文档：https://getfloo.com/docs/guides/mcp
+
+配置方式（与上面的通用步骤一致）：
+
+1. 创建 `Create > UniAI > MCP Server Config`，或直接导入仓库附带的示例资产 `Editor Resources/MCP Servers/FlooMcpServer.asset`。
+2. 传输类型选择 Streamable HTTP（`Http`），Base URL 填 `https://api.getfloo.com/mcp`。
+3. 在 Headers 中添加一项：Key 为 `Authorization`，Value 为 `Bearer <你的 Floo API Key>`，即环境变量 `FLOO_KEY` 的值。注意：MCP Headers 目前是静态值，不做环境变量展开，请勿把填有真实 Key 的资产提交到公开仓库。
+4. 在 Inspector 中测试连接，启用该配置，并将其加入 `AgentDefinition.McpServers`。
+
+Agent 启动后即可调用 Floo 工具，例如让 Agent 把一个 Web 应用部署到 Floo 并查看部署日志。
+
 ## 上下文窗口管理
 
 `ContextPipeline` 负责长对话处理：
